@@ -1,6 +1,14 @@
 package s1.lab2;
 
 import java.util.Locale;
+import s1.lab2.invoice.InvoiceService;
+import s1.lab2.invoice.calculation.InvoiceCalculator;
+import s1.lab2.invoice.formatting.InvoiceFormatter;
+import s1.lab2.invoice.model.Invoice;
+import s1.lab2.invoice.repository.DatabaseInvoiceRepository;
+import s1.lab2.invoice.repository.FileInvoiceRepository;
+import s1.lab2.notification.EmailMessageSender;
+import s1.lab2.notification.WhatsAppMessageSender;
 
 public class Main {
     public static void main(String[] args) {

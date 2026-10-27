@@ -1,4 +1,7 @@
-package s1.lab2;
+package s1.lab2.invoice.calculation;
+
+import s1.lab2.invoice.model.Invoice;
+import s1.lab2.invoice.model.InvoiceItem;
 
 public class InvoiceCalculator {
     public double calculateTotal(Invoice invoice) {

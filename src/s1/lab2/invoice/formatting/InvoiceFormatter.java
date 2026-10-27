@@ -1,6 +1,9 @@
-package s1.lab2;
+package s1.lab2.invoice.formatting;
 
 import java.util.Locale;
+import s1.lab2.invoice.calculation.InvoiceCalculator;
+import s1.lab2.invoice.model.Invoice;
+import s1.lab2.invoice.model.InvoiceItem;
 
 public class InvoiceFormatter {
     private InvoiceCalculator calculator;

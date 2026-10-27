@@ -1,4 +1,4 @@
-package s1.lab2;
+package s1.lab2.invoice.model;
 
 public class InvoiceItem {
     private String name;

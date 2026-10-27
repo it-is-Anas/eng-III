@@ -1,4 +1,10 @@
-package s1.lab2;
+package s1.lab2.invoice;
+
+import s1.lab2.invoice.calculation.InvoiceCalculator;
+import s1.lab2.invoice.formatting.InvoiceFormatter;
+import s1.lab2.invoice.model.Invoice;
+import s1.lab2.invoice.repository.InvoiceRepository;
+import s1.lab2.notification.MessageSender;
 
 public class InvoiceService {
     private InvoiceCalculator calculator;
