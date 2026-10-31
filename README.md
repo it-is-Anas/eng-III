@@ -2,9 +2,9 @@
 
 ## الفريق: team03
 
-| الاسم الثلاثي | الرقم الجامعي | git hub | الدور |
+| الاسم الثلاثي | الرقم الجامعي | GitHub | الدور |
 | --- | --- | --- | --- |
-| أنس محمد الحوراني | 1721122892 | [@it-is-Anas] | [لحالي ساويت المشروع] |
+| أنس محمد الحوراني | 1721122892 | [@it-is-Anas] | كل المشروع |
 
 ---
 
@@ -29,7 +29,12 @@ java -cp bin s1.lab2.Main
 ## التصميم الجديد
 
 - **مخطط UML قبل:** `docs/uml-before.png`
+
+![UML Diagram Before](docs/uml-before.png)
+
 - **مخطط UML بعد:** `docs/uml-after.png`
+
+![UML Diagram After](docs/uml-after.png)
 
 ### 1. جدول المسؤوليات وأسباب التغيير (Single Responsibility Principle)
 
