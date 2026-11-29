@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <!-- Hollow triangle for inheritance / realization -->
+    <marker id="inherit" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M 1 1 L 13 7 L 1 13 Z" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <!-- Open arrow for association / dependency -->
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11" fill="none" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <!-- Hollow diamond for aggregation -->
+    <marker id="agg" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 9 1 L 17 6 L 9 11 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <!-- Filled diamond for composition -->
+    <marker id="comp" viewBox="0 0 18 12" refX="1" refY="6" markerWidth="14" markerHeight="10" orient="auto">
+      <path d="M 1 6 L 9 1 L 17 6 L 9 11 Z" fill="#334155" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1040" fill="#f8fafc"/>
+  <text x="800" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    Order Management System — Design Patterns UML Class Diagram
+  </text>
+
+  <!-- ==================== 1. STATE PATTERN ==================== -->
+  <rect x="20" y="45" width="745" height="430" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="8 4"/>
+  <rect x="36" y="34" width="165" height="24" rx="6" fill="#2563eb"/>
+  <text x="118" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1. State Pattern</text>
+
+  <!-- Order -->
+  <rect x="40" y="75" width="235" height="145" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="40" y1="108" x2="275" y2="108" stroke="#1e293b" stroke-width="1.2"/>
+  <line x1="40" y1="162" x2="275" y2="162" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="157" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Order</text>
+  <text x="50" y="125" font-size="11.5" fill="#334155">- orderId: String</text>
+  <text x="50" y="140" font-size="11.5" fill="#334155">- amount: double</text>
+  <text x="50" y="155" font-size="11.5" fill="#334155">- state: OrderState</text>
+  <text x="50" y="179" font-size="11.5" fill="#334155">+ pay(), ship(), deliver(), cancel()</text>
+  <text x="50" y="195" font-size="11.5" fill="#334155">+ setState(s: OrderState)</text>
+  <text x="50" y="211" font-size="11.5" fill="#334155">+ setPaymentStrategy(p)</text>
+
+  <!-- OrderState -->
+  <rect x="390" y="75" width="230" height="135" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="390" y1="118" x2="620" y2="118" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="505" y="93" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
+  <text x="505" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">OrderState</text>
+  <text x="400" y="136" font-size="11.5" fill="#334155">+ pay(order: Order): void</text>
+  <text x="400" y="152" font-size="11.5" fill="#334155">+ ship(order: Order): void</text>
+  <text x="400" y="168" font-size="11.5" fill="#334155">+ deliver(order: Order): void</text>
+  <text x="400" y="184" font-size="11.5" fill="#334155">+ cancel(order: Order): void</text>
+  <text x="400" y="200" font-size="11.5" fill="#334155">+ getName(): String</text>
+
+  <!-- Order o-> OrderState -->
+  <line x1="275" y1="135" x2="390" y2="135" stroke="#334155" stroke-width="1.6" marker-start="url(#agg)" marker-end="url(#arrow)"/>
+  <text x="332" y="126" text-anchor="middle" font-size="11" fill="#475569">state</text>
+
+  <!-- 5 Concrete States -->
+  <g font-size="11.5" fill="#334155">
+    <rect x="35" y="305" width="132" height="110" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="35" y1="335" x2="167" y2="335" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="101" y="325" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PendingState</text>
+    <text x="43" y="353">+ pay()</text>
+    <text x="43" y="369">+ ship()</text>
+    <text x="43" y="385">+ deliver()</text>
+    <text x="43" y="401">+ cancel()</text>
+
+    <rect x="178" y="305" width="132" height="110" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="178" y1="335" x2="310" y2="335" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="244" y="325" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PaidState</text>
+    <text x="186" y="353">+ pay()</text>
+    <text x="186" y="369">+ ship()</text>
+    <text x="186" y="385">+ deliver()</text>
+    <text x="186" y="401">+ cancel()</text>
+
+    <rect x="321" y="305" width="132" height="110" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="321" y1="335" x2="453" y2="335" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="387" y="325" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">ShippedState</text>
+    <text x="329" y="353">+ pay()</text>
+    <text x="329" y="369">+ ship()</text>
+    <text x="329" y="385">+ deliver()</text>
+    <text x="329" y="401">+ cancel()</text>
+
+    <rect x="464" y="305" width="135" height="110" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="464" y1="335" x2="599" y2="335" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="531" y="325" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">DeliveredState</text>
+    <text x="472" y="353">+ pay()</text>
+    <text x="472" y="369">+ ship()</text>
+    <text x="472" y="385">+ deliver()</text>
+    <text x="472" y="401">+ cancel()</text>
+
+    <rect x="610" y="305" width="138" height="110" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="610" y1="335" x2="748" y2="335" stroke="#1e293b" stroke-width="1.1"/>
+    <text x="679" y="325" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">CancelledState</text>
+    <text x="618" y="353">+ pay()</text>
+    <text x="618" y="369">+ ship()</text>
+    <text x="618" y="385">+ deliver()</text>
+    <text x="618" y="401">+ cancel()</text>
+  </g>
+
+  <!-- State realization bus -->
+  <line x1="101" y1="305" x2="101" y2="260" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="244" y1="305" x2="244" y2="260" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="387" y1="305" x2="387" y2="260" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="531" y1="305" x2="531" y2="260" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="679" y1="305" x2="679" y2="260" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="101" y1="260" x2="679" y2="260" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="505" y1="260" x2="505" y2="210" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#inherit)"/>
+
+  <!-- ==================== 2. STRATEGY PATTERN ==================== -->
+  <rect x="790" y="45" width="790" height="430" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" stroke-dasharray="8 4"/>
+  <rect x="806" y="34" width="180" height="24" rx="6" fill="#16a34a"/>
+  <text x="896" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2. Strategy Pattern</text>
+
+  <!-- PaymentContext -->
+  <rect x="815" y="75" width="235" height="120" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="815" y1="108" x2="1050" y2="108" stroke="#1e293b" stroke-width="1.2"/>
+  <line x1="815" y1="138" x2="1050" y2="138" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="932" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">PaymentContext</text>
+  <text x="825" y="126" font-size="11.5" fill="#334155">- paymentStrategy: PaymentStrategy</text>
+  <text x="825" y="156" font-size="11.5" fill="#334155">+ setPaymentStrategy(s)</text>
+  <text x="825" y="172" font-size="11.5" fill="#334155">+ getPaymentStrategy()</text>
+  <text x="825" y="188" font-size="11.5" fill="#334155">+ executePayment(amount)</text>
+
+  <!-- Order *-> PaymentContext -->
+  <path d="M 275 95 L 340 95 L 340 58 L 780 58 L 780 95 L 815 95" fill="none" stroke="#334155" stroke-width="1.5" marker-start="url(#comp)" marker-end="url(#arrow)"/>
+
+  <!-- PaymentStrategy -->
+  <rect x="1150" y="75" width="245" height="110" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="1150" y1="118" x2="1395" y2="118" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="1272" y="93" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
+  <text x="1272" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">PaymentStrategy</text>
+  <text x="1162" y="140" font-size="11.5" fill="#334155">+ pay(amount: double): void</text>
+  <text x="1162" y="158" font-size="11.5" fill="#334155">+ getMethodName(): String</text>
+
+  <!-- PaymentContext o-> PaymentStrategy -->
+  <line x1="1050" y1="130" x2="1150" y2="130" stroke="#334155" stroke-width="1.6" marker-start="url(#agg)" marker-end="url(#arrow)"/>
+
+  <!-- CardPayment & CashOnDelivery -->
+  <rect x="815" y="275" width="200" height="90" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="815" y1="305" x2="1015" y2="305" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="915" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CardPayment</text>
+  <text x="825" y="324" font-size="11.5" fill="#334155">- cardNumber: String</text>
+  <text x="825" y="342" font-size="11.5" fill="#334155">+ pay(amount: double)</text>
+
+  <rect x="1035" y="275" width="200" height="90" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1035" y1="305" x2="1235" y2="305" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="1135" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CashOnDelivery</text>
+  <text x="1045" y="324" font-size="11.5" fill="#334155">+ pay(amount: double)</text>
+  <text x="1045" y="342" font-size="11.5" fill="#334155">+ getMethodName()</text>
+
+  <!-- ==================== 3. ADAPTER PATTERN ==================== -->
+  <rect x="1255" y="220" width="310" height="240" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="1270" y="209" width="175" height="22" rx="5" fill="#ea580c"/>
+  <text x="1357" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">3. Adapter Pattern</text>
+
+  <rect x="1280" y="250" width="260" height="85" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1280" y1="280" x2="1540" y2="280" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="1410" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">PayPalAdapter</text>
+  <text x="1290" y="298" font-size="11.5" fill="#334155">- externalPayPalLib: ExternalPayPalLib</text>
+  <text x="1290" y="316" font-size="11.5" fill="#334155">+ pay(amount: double)</text>
+
+  <rect x="1280" y="370" width="260" height="75" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1280" y1="400" x2="1540" y2="400" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="1410" y="390" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ExternalPayPalLib</text>
+  <text x="1290" y="420" font-size="11" fill="#334155">+ makeTransaction(value: double, currency: String)</text>
+
+  <line x1="1410" y1="335" x2="1410" y2="370" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Strategy realization bus -->
+  <line x1="915" y1="275" x2="915" y2="232" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="1135" y1="275" x2="1135" y2="232" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="1410" y1="250" x2="1410" y2="232" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="915" y1="232" x2="1410" y2="232" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <line x1="1272" y1="232" x2="1272" y2="185" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#inherit)"/>
+
+  <!-- ==================== 4. FACADE PATTERN ==================== -->
+  <rect x="20" y="510" width="745" height="495" rx="12" fill="#faf5ff" stroke="#9333ea" stroke-width="2" stroke-dasharray="8 4"/>
+  <rect x="36" y="499" width="175" height="24" rx="6" fill="#9333ea"/>
+  <text x="123" y="515" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4. Facade Pattern</text>
+
+  <rect x="245" y="555" width="280" height="125" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="245" y1="588" x2="525" y2="588" stroke="#1e293b" stroke-width="1.2"/>
+  <line x1="245" y1="642" x2="525" y2="642" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="385" y="577" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">CheckoutFacade</text>
+  <text x="255" y="605" font-size="11.5" fill="#334155">- inventoryService: InventoryService</text>
+  <text x="255" y="620" font-size="11.5" fill="#334155">- shippingService: ShippingService</text>
+  <text x="255" y="635" font-size="11.5" fill="#334155">- notificationService: NotificationService</text>
+  <text x="255" y="663" font-size="11.5" fill="#334155">+ placeOrder(order: Order): boolean</text>
+
+  <!-- Facade Services -->
+  <rect x="40" y="765" width="215" height="85" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="40" y1="795" x2="255" y2="795" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="147" y="785" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">InventoryService</text>
+  <text x="50" y="818" font-size="11.5" fill="#334155">+ checkStock(orderId): boolean</text>
+
+  <rect x="275" y="765" width="220" height="85" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="275" y1="795" x2="495" y2="795" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="385" y="785" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">ShippingService</text>
+  <text x="285" y="818" font-size="11.5" fill="#334155">+ arrangeShipping(orderId): void</text>
+
+  <rect x="515" y="765" width="230" height="85" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="515" y1="795" x2="745" y2="795" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="630" y="785" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">NotificationService</text>
+  <text x="525" y="818" font-size="11" fill="#334155">+ sendOrderConfirmation(id, state)</text>
+
+  <line x1="300" y1="680" x2="147" y2="765" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="385" y1="680" x2="385" y2="765" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="680" x2="630" y2="765" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Main note inside Facade area -->
+  <rect x="195" y="900" width="380" height="75" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="385" y="925" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Main (Console Client)</text>
+  <text x="385" y="945" text-anchor="middle" font-size="11.5" fill="#475569">Uses Order, PaymentStrategy, CheckoutFacade, OrderService</text>
+  <text x="385" y="962" text-anchor="middle" font-size="11.5" fill="#475569">without knowing subsystem or adapter details</text>
+
+  <!-- ==================== 5. DECORATOR PATTERN ==================== -->
+  <rect x="790" y="510" width="790" height="495" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 4"/>
+  <rect x="806" y="499" width="190" height="24" rx="6" fill="#dc2626"/>
+  <text x="901" y="515" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">5. Decorator Pattern</text>
+
+  <!-- OrderService -->
+  <rect x="1060" y="545" width="250" height="100" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="1060" y1="588" x2="1310" y2="588" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="1185" y="563" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">&lt;&lt;interface&gt;&gt;</text>
+  <text x="1185" y="580" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">OrderService</text>
+  <text x="1070" y="608" font-size="11.5" fill="#334155">+ placeOrder(order: Order): boolean</text>
+  <text x="1070" y="625" font-size="11.5" fill="#334155">+ getOrderStatus(order: Order): String</text>
+
+  <!-- BasicOrderService -->
+  <rect x="815" y="705" width="245" height="95" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="815" y1="735" x2="1060" y2="735" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="937" y="725" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">BasicOrderService</text>
+  <text x="825" y="754" font-size="11.5" fill="#334155">- checkoutFacade: CheckoutFacade</text>
+  <text x="825" y="772" font-size="11.5" fill="#334155">+ placeOrder(order: Order)</text>
+  <text x="825" y="788" font-size="11.5" fill="#334155">+ getOrderStatus(order: Order)</text>
+
+  <!-- BasicOrderService -> CheckoutFacade -->
+  <line x1="815" y1="752" x2="525" y2="625" stroke="#334155" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+
+  <!-- OrderServiceDecorator -->
+  <rect x="1195" y="705" width="275" height="105" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="1195" y1="748" x2="1470" y2="748" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="1332" y="723" text-anchor="middle" font-size="11" font-style="italic" fill="#475569">&lt;&lt;abstract&gt;&gt;</text>
+  <text x="1332" y="740" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">OrderServiceDecorator</text>
+  <text x="1205" y="768" font-size="11.5" fill="#334155"># wrapped: OrderService</text>
+  <text x="1205" y="786" font-size="11.5" fill="#334155">+ placeOrder(order: Order)</text>
+  <text x="1205" y="802" font-size="11.5" fill="#334155">+ getOrderStatus(order: Order)</text>
+
+  <!-- Realization lines to OrderService -->
+  <line x1="937" y1="705" x2="1125" y2="645" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#inherit)"/>
+  <line x1="1332" y1="705" x2="1245" y2="645" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#inherit)"/>
+  <!-- Aggregation OrderServiceDecorator o-> OrderService -->
+  <path d="M 1470 755 L 1510 755 L 1510 595 L 1310 595" fill="none" stroke="#334155" stroke-width="1.5" marker-start="url(#agg)" marker-end="url(#arrow)"/>
+
+  <!-- LoggingOrderDecorator & CachingOrderDecorator -->
+  <rect x="1030" y="875" width="235" height="95" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1030" y1="905" x2="1265" y2="905" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="1147" y="895" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">LoggingOrderDecorator</text>
+  <text x="1040" y="925" font-size="11.5" fill="#334155">+ placeOrder(order: Order)</text>
+  <text x="1040" y="943" font-size="11.5" fill="#334155">+ getOrderStatus(order: Order)</text>
+
+  <rect x="1295" y="875" width="265" height="105" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1295" y1="905" x2="1560" y2="905" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="1427" y="895" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">CachingOrderDecorator</text>
+  <text x="1305" y="924" font-size="11.5" fill="#334155">- statusCache: Map&lt;String, String&gt;</text>
+  <text x="1305" y="942" font-size="11.5" fill="#334155">+ placeOrder(order: Order)</text>
+  <text x="1305" y="958" font-size="11.5" fill="#334155">+ getOrderStatus(order: Order)</text>
+  <text x="1305" y="974" font-size="11.5" fill="#334155">+ invalidateCache(orderId: String)</text>
+
+  <line x1="1147" y1="875" x2="1290" y2="810" stroke="#334155" stroke-width="1.5" marker-end="url(#inherit)"/>
+  <line x1="1427" y1="875" x2="1370" y2="810" stroke="#334155" stroke-width="1.5" marker-end="url(#inherit)"/>
+</svg>
