@@ -146,3 +146,11 @@ mvn -B package
 ```
 
 inside the `Homework3/` directory.
+
+## Screenshots
+
+### 1. GitHub Actions CI Pipeline Passing
+![GitHub Actions CI Build](screenshots/github-actions-ci.png)
+
+### 2. Application Running via Docker & Responding (`GET /api/books`)
+![Docker API Response](screenshots/docker-api-running.png)
